@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiseWithMore · 라윗모 일보</title>
+<meta name="description" content="라윗모 일보 2027년 1월 2일자. 3D와 AI로 서비스를 만드는 서울의 기술 회사 라이즈위드모어, 펫스타웨이 특집, DOMINION 기술면.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RiseWithMore · 라윗모 일보">
+<meta property="og:description" content="신문 1면으로 읽는 라이즈위드모어: 펫스타웨이 특집, DOMINION 기술면, 광고면과 독자 투고란.">
+<meta property="og:image" content="https://jake12733.github.io/rwm-03-newspaper/assets/loading-theme1-wide.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@500;700;900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,700;1,900&display=swap">
+<link rel="preload" as="image" href="assets/loading-theme1-wide.webp">
+<style>
+:root{
+  --paper:#e7dfcb; --paper2:#ddd3bc; --ink:#1c1a17; --ink2:#4d463c; --rule:#2a2621;
+  --red:#a8251b; --blue:#1d4a8a; --led:#f2a93b;
+  --hd:'Noto Serif KR',serif; --bd:'Nanum Myeongjo','Noto Serif KR',serif;
+  --lat:'Old Standard TT',serif; --mast:'Playfair Display',serif;
+}
+*{box-sizing:border-box}
+html{background:#cfc6b1}
+body{margin:0;color:var(--ink);font-family:var(--bd);font-size:16px;line-height:1.75;
+  background:#cfc6b1 radial-gradient(circle at 50% 0,#d8cfba,#c6bca5);min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 40px}
+
+/* 지면 안내 */
+.index{display:flex;gap:0;align-items:stretch;justify-content:center;margin:0 0 12px;font-family:var(--hd);font-size:14px}
+.index button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 16px;cursor:pointer;color:var(--ink2);font-weight:700}
+.index button b{font-family:var(--lat);font-weight:700;margin-right:6px;color:var(--ink)}
+.index button[aria-current="page"]{border-bottom-color:var(--ink);color:var(--ink)}
+.index button:hover{color:var(--ink)}
+
+/* 종이 */
+.stage{position:relative;perspective:2600px;perspective-origin:50% 240px}
+.sheet{position:relative;background:var(--paper);padding:26px 38px 46px;
+  box-shadow:0 1px 0 #b9af97,0 18px 40px -18px rgba(40,30,15,.45);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform-origin:left center;backface-visibility:hidden}
+.sheet[hidden]{display:none}
+.sheet.turning{position:absolute;top:0;left:0;width:100%;z-index:3;will-change:transform}
+.sheet.turning::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));animation:shade .75s forwards}
+.turn-out{animation:turnOut .75s cubic-bezier(.55,.06,.35,1) forwards}
+.turn-in{animation:turnIn .75s cubic-bezier(.55,.06,.35,1) forwards}
+@keyframes turnOut{from{transform:rotateY(0)}to{transform:rotateY(-105deg)}}
+@keyframes turnIn{from{transform:rotateY(-105deg)}to{transform:rotateY(0)}}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+.sheet.turn-in::after{animation:shade .75s reverse forwards}
+
+/* 제호 */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.ear{word-break:keep-all;font-size:13px;line-height:1.55;border:1px solid var(--rule);padding:8px 12px;max-width:230px}
+.ear b{font-family:var(--hd);display:block;font-size:14px}
+.ear.r{justify-self:end}
+.ear ol{margin:2px 0 0;padding:0;list-style:none}
+.ear li{display:flex;justify-content:space-between;gap:10px}
+.ear li span{font-family:var(--lat)}
+.title{text-align:center;position:relative}
+.title h1{font-family:var(--hd);font-weight:900;font-size:clamp(58px,9.4vw,138px);line-height:1;letter-spacing:-.035em;margin:0;white-space:nowrap}
+.title .en{font-family:var(--mast);font-style:italic;font-weight:700;font-size:clamp(14px,1.5vw,20px);letter-spacing:.02em;margin-top:6px}
+.seal{position:absolute;right:-46px;top:12px;width:40px;height:40px;border:2px solid var(--red);color:var(--red);font-family:var(--hd);font-weight:900;font-size:14px;line-height:1.05;display:grid;place-items:center;text-align:center;transform:rotate(-6deg);opacity:.85}
+.dateline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;border-bottom:3px double var(--rule);padding:6px 2px;font-family:var(--bd)}
+.dateline .num{font-family:var(--lat)}
+
+/* 시세 전광판 */
+.led{position:relative;background:#14110e;color:var(--led);overflow:hidden;margin:10px 0 18px;height:38px;display:flex;align-items:center;font-family:var(--hd);font-weight:700;font-size:15px;letter-spacing:.04em}
+.led::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 55%,rgba(20,17,14,.5) 70%) 0 0/3px 3px}
+.led .tag{position:relative;z-index:2;flex:none;background:var(--red);color:#fff5e6;height:100%;display:flex;align-items:center;padding:0 14px;font-size:13px;letter-spacing:.06em}
+.led .rail{display:flex;white-space:nowrap;animation:roll 48s linear infinite}
+.led:hover .rail{animation-play-state:paused}
+.led ul{display:flex;margin:0;padding:0 0 0 28px;list-style:none}
+.led li{padding-right:34px;text-shadow:0 0 6px rgba(242,169,59,.55)}
+.led li i{font-style:normal;color:#fff0d2;font-family:var(--lat);font-weight:700;margin-left:6px}
+.led li .dn{color:#6fa8ff;margin-left:6px}
+.led li .eq{color:#a89a83;margin-left:6px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* 공통 활자 */
+.kick{font-family:var(--hd);font-weight:700;font-size:14px;display:inline-block;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.kick.red{color:var(--red);border-color:var(--red)}
+h2.hl{font-family:var(--hd);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px;word-break:keep-all}
+.deck{font-family:var(--hd);font-weight:500;font-size:clamp(17px,1.5vw,21px);line-height:1.45;margin:0 0 16px;padding-left:12px;border-left:3px solid var(--ink);word-break:keep-all}
+.deck span{display:block}
+.cols{columns:3;column-gap:26px;column-rule:1px solid #a99f89;text-align:justify;text-justify:inter-character;font-size:15.5px;line-height:1.78}
+.cols p,.txt p{margin:0 0 .7em;text-indent:1em}
+.cols p:first-child{text-indent:0}
+.drop::first-letter{float:left;font-family:var(--hd);font-weight:900;font-size:3.6em;line-height:.9;margin:.06em .08em 0 0}
+.dl{font-family:var(--hd);font-weight:700}
+.see{font-family:var(--hd);font-weight:700;font-size:13.5px;white-space:nowrap}
+h3{font-family:var(--hd);font-weight:900;font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px;word-break:keep-all}
+.txt{text-align:justify;font-size:15px;line-height:1.75}
+.rule-t{border-top:1px solid var(--rule);padding-top:12px}
+.num{font-family:var(--lat);font-variant-numeric:tabular-nums}
+
+/* 망점 사진 */
+figure{margin:0}
+.ht{position:relative;aspect-ratio:var(--ar,16/9);background:var(--paper2);cursor:zoom-in;overflow:hidden;border:1px solid #8e846f}
+.ht img,.ht canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s}
+.ht img{opacity:0}
+.ht.color{cursor:zoom-out}
+.ht.color img{opacity:1}
+.ht.color canvas{opacity:0}
+.ht.nojs img{opacity:1}
+figcaption{font-size:13px;line-height:1.5;margin-top:6px;color:var(--ink2);word-break:keep-all}
+figcaption b{color:var(--ink);font-family:var(--hd)}
+
+/* 1면 */
+.front{display:grid;grid-template-columns:repeat(12,1fr);column-gap:26px}
+.lead{grid-column:1/10}
+.lead h2.hl{font-size:clamp(38px,4.9vw,74px)}
+.lead figure{margin:6px 0 16px}
+.side{grid-column:10/13;border-left:1px solid var(--rule);padding-left:22px;display:flex;flex-direction:column;gap:18px}
+.brief{display:grid;grid-template-columns:auto 1fr;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.vt{writing-mode:vertical-rl;font-family:var(--hd);font-weight:900;font-size:30px;line-height:1.05;letter-spacing:.04em;border-left:1px solid var(--rule);padding-left:10px;margin:0}
+.vt small{font-size:15px;font-weight:700;color:var(--red);margin-top:8px}
+.empty{aspect-ratio:4/3;border:1px solid #8e846f;display:grid;place-items:center;font-family:var(--hd);font-weight:700;font-size:14px;color:var(--ink2);
+  background:repeating-linear-gradient(-45deg,transparent 0 7px,rgba(28,26,23,.13) 7px 8px)}
+.people{border:1px solid var(--rule);padding:12px 14px}
+.people h4{font-family:var(--hd);font-weight:900;font-size:15px;margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.people p{margin:0 0 .6em;font-size:14.5px;text-align:justify}
+.people q{font-family:var(--hd);font-weight:700;quotes:"‘" "’"}
+.column{font-size:14.5px}
+.column h4{font-family:var(--hd);font-weight:900;font-size:16px;margin:0 0 4px}
+.column p{margin:0;text-align:justify}
+.teasers{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px double var(--rule);margin-top:20px}
+.teaser{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 18px 4px;border-left:1px solid var(--rule);background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+.teaser:first-child{border-left:0;padding-left:0}
+.teaser .ht{--ar:1/1;pointer-events:none}
+.teaser b{display:block;font-family:var(--hd);font-weight:900;font-size:17px;line-height:1.3;word-break:keep-all}
+.teaser span{font-size:13.5px;line-height:1.5;color:var(--ink2);display:block;margin-top:4px}
+.teaser em{font-style:normal;font-family:var(--lat);font-weight:700;color:var(--red)}
+.teaser:hover b{text-decoration:underline;text-underline-offset:3px}
+
+/* 면 머리 */
+.folio{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--rule);padding-bottom:6px;margin-bottom:16px;font-size:13.5px}
+.folio .pg{font-family:var(--lat);font-weight:700;font-size:24px}
+.folio .nm{font-family:var(--hd);font-weight:900;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+.band{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.band .lab{background:var(--ink);color:var(--paper);font-family:var(--hd);font-weight:900;padding:4px 12px;font-size:17px}
+.band .lab.red{background:var(--red)}
+.band hr{flex:1;border:0;border-top:1px solid var(--rule);margin:0}
+
+/* 2면 */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);column-gap:26px;row-gap:22px}
+.feat .top{grid-column:1/13;display:grid;grid-template-columns:7fr 5fr;gap:26px;align-items:end}
+.feat .top h2.hl{font-size:clamp(34px,4vw,60px);margin:0}
+.feat .main{grid-column:1/9}
+.feat .main .cols{columns:2}
+.feat .aside{grid-column:9/13;border-left:1px solid var(--rule);padding-left:22px}
+.how{margin:0;padding:0;list-style:none;counter-reset:h}
+.how li{border-bottom:1px solid #a99f89;padding:9px 0;font-size:14.5px;line-height:1.55}
+.how li b{font-family:var(--hd);font-weight:900;font-size:16px;display:block}
+.langs{border:1px solid var(--rule);padding:12px 14px;margin-top:16px}
+.langs h4{font-family:var(--hd);font-weight:900;margin:0 0 6px;font-size:15px}
+.langs ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:14px}
+.langs li{display:flex;justify-content:space-between;border-bottom:1px dotted #8e846f}
+.langs li span{color:var(--ink2)}
+.main .langs ul{grid-template-columns:repeat(3,1fr)}
+.gallery{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 18px;border-top:1px solid var(--rule);padding-top:14px}
+.gallery .ht{--ar:16/10}
+.gallery figure:first-child{grid-column:span 2;grid-row:span 2}
+.gallery figure:first-child .ht{--ar:auto;height:calc(100% - 28px)}
+.gallery figure:last-child{grid-column:span 2}
+.gallery figure:last-child .ht{--ar:3.32/1}
+.toy{grid-column:1/13;display:grid;grid-template-columns:5fr 7fr;gap:26px;border-top:3px double var(--rule);padding-top:16px}
+.toy video{width:100%;display:block;border:1px solid #8e846f;filter:grayscale(1) contrast(1.15) sepia(.18);transition:filter .4s;background:#222}
+.toy video.on{filter:none}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.steps li{padding:10px 12px 10px 0;border-bottom:1px solid #a99f89;font-size:14px;line-height:1.5}
+.steps li+li{padding-left:12px;border-left:1px solid #a99f89}
+.steps li:nth-child(4){border-left:0;padding-left:0}
+.steps b{display:block;font-family:var(--hd);font-weight:900;font-size:16px}
+.steps b::before{content:attr(data-n);color:var(--red);margin-right:5px}
+.go{display:inline-block;margin-top:14px;font-family:var(--hd);font-weight:900;font-size:16px;text-decoration:none;border:1px solid var(--ink);padding:6px 14px}
+.go:hover{background:var(--ink);color:var(--paper)}
+
+/* 3면 */
+.tech{display:grid;grid-template-columns:repeat(12,1fr);column-gap:26px;row-gap:22px}
+.tech .top{grid-column:1/13}
+.tech .top h2.hl{font-size:clamp(34px,4.2vw,62px)}
+.quote{grid-column:1/6}
+.stories{grid-column:6/13;border-left:1px solid var(--rule);padding-left:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;align-content:start}
+.board{width:100%;border-collapse:collapse;font-size:14.5px}
+.board caption{text-align:left;font-family:var(--hd);font-weight:900;font-size:18px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.board caption small{display:block;font-family:var(--bd);font-weight:400;font-size:12.5px;color:var(--ink2)}
+.board th,.board td{padding:5px 6px;border-bottom:1px solid #a99f89;text-align:right;white-space:nowrap}
+.board th:first-child,.board td:first-child{text-align:left;white-space:normal}
+.board thead th{font-family:var(--hd);font-weight:700;font-size:12.5px;background:var(--ink);color:var(--paper)}
+.board tbody th{font-family:var(--hd);font-weight:900;font-size:13px;background:var(--paper2);text-align:left}
+.board td.v{font-family:var(--lat);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.board td.c{font-family:var(--lat);font-size:13.5px;color:var(--ink2)}
+.board .dn{color:var(--blue)}
+.relay{display:flex;flex-wrap:wrap;gap:4px 0;margin:8px 0;padding:0;list-style:none;font-family:var(--hd);font-weight:700;font-size:13.5px}
+.relay li{border:1px solid var(--ink);padding:2px 8px}
+.relay li+li::before{content:"▸";margin:0 6px 0 -2px;color:var(--red)}
+.relay li+li{border-left:0;padding-left:4px}
+.facts{display:flex;gap:16px;border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
+.facts div{font-size:12.5px;color:var(--ink2);line-height:1.3}
+.facts b{display:block;font-family:var(--lat);font-size:24px;color:var(--ink)}
+.bars{margin:10px 0 0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:8px;font-size:13px;margin-bottom:5px}
+.bars i{display:block;height:11px;background:var(--ink);min-width:2px}
+.bars span{font-family:var(--lat);font-weight:700;text-align:right}
+.warn{border:2px solid var(--red);padding:10px 12px;margin-top:12px}
+.warn h4{margin:0 0 6px;font-family:var(--hd);font-weight:900;color:var(--red);font-size:15px}
+.warn ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-family:var(--hd);font-weight:700}
+.warn li::before{content:"■ ";color:var(--red)}
+.obj{grid-column:1/13;display:grid;grid-template-columns:5fr 7fr;gap:26px;border-top:3px double var(--rule);padding-top:16px}
+.obj .ht{--ar:1080/716}
+.note{font-size:12.5px;color:var(--ink2);margin-top:8px}
+
+/* 4면 */
+.ads{display:grid;grid-template-columns:repeat(12,1fr);column-gap:22px;row-gap:22px}
+.adgrid{grid-column:1/9;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ad{position:relative;border:1px solid var(--ink);padding:14px 16px 14px;background:var(--paper)}
+.ad::before{content:"광고";position:absolute;top:6px;right:8px;font-size:11px;border:1px solid var(--ink2);color:var(--ink2);padding:0 4px;line-height:1.4;font-family:var(--hd)}
+.ad.big{grid-column:1/7;border-width:3px;border-style:double}
+.ad.half{grid-column:span 3}
+.ad.ig{grid-column:1/4;grid-row:2/5}
+.ad.side{grid-column:4/7}
+.ad.third{grid-column:span 2}
+.ad h3{font-size:26px;margin-right:40px}
+.ad p{margin:0 0 8px;font-size:14.5px;line-height:1.6}
+.ad .url{font-family:var(--lat);font-weight:700;font-size:14.5px;text-decoration:none;border-bottom:1px solid}
+.ad .url::before{content:"☞ ";font-family:var(--bd)}
+.ad.inv{background:var(--ink);color:var(--paper)}
+.ad.inv::before{border-color:var(--paper2);color:var(--paper2)}
+.shorts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 12px;padding:0;list-style:none}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px;padding:0;list-style:none}
+.shorts a,.reels a{text-decoration:none;display:block}
+.shorts .ht,.reels .ht{--ar:9/16;pointer-events:none}
+.shorts span,.reels span{display:block;font-size:12.5px;line-height:1.4;margin-top:5px;word-break:keep-all}
+.shorts em{font-style:normal;font-family:var(--hd);font-weight:900;color:var(--red)}
+.shorts a:hover span,.reels a:hover span{text-decoration:underline}
+.thread{font-family:var(--hd);font-weight:700;font-size:17px;line-height:1.5;margin:6px 0 10px;border-left:3px solid var(--ink);padding-left:10px;word-break:keep-all}
+.letters{grid-column:9/13;border-left:1px solid var(--rule);padding-left:22px}
+.letters form{display:grid;gap:10px;margin-top:8px}
+.letters label{font-family:var(--hd);font-weight:700;font-size:13.5px;display:grid;gap:4px}
+.letters input,.letters select,.letters textarea{font:inherit;font-family:var(--bd);font-size:15px;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;color:var(--ink);border-radius:0}
+.letters textarea{border:1px solid var(--ink);min-height:150px;resize:vertical;line-height:1.7;padding:8px;
+  background:repeating-linear-gradient(transparent 0 26.2px,rgba(28,26,23,.18) 26.2px 27.2px);background-attachment:local}
+.letters button{justify-self:start;background:var(--ink);color:var(--paper);border:0;padding:9px 18px;font-family:var(--hd);font-weight:900;cursor:pointer}
+.letters button:hover{background:var(--red)}
+.letters .small{font-size:13px;color:var(--ink2);margin:0}
+.contact{margin:16px 0 0;padding:0;list-style:none;font-size:14.5px;border-top:1px solid var(--rule)}
+.contact li{display:grid;grid-template-columns:52px 1fr;gap:8px;border-bottom:1px solid #a99f89;padding:6px 0}
+.contact b{font-family:var(--hd)}
+.imprint{grid-column:1/13;border:1px solid var(--ink);display:grid;grid-template-columns:auto 1fr;margin-top:4px}
+.imprint h4{margin:0;writing-mode:vertical-rl;font-family:var(--hd);font-weight:900;font-size:20px;letter-spacing:.1em;padding:14px 10px;background:var(--ink);color:var(--paper);text-align:center}
+.imprint dl{margin:0;padding:12px 18px;display:grid;grid-template-columns:repeat(3,auto 1fr);gap:4px 14px;font-size:14px;align-content:center}
+.imprint dt{font-family:var(--hd);font-weight:700;color:var(--ink2)}
+.imprint dd{margin:0}
+.imprint .addr{grid-column:2/-1}
+.imprint .copy{grid-column:1/-1;border-top:1px solid #a99f89;padding-top:6px;margin-top:4px;font-size:12.5px;color:var(--ink2)}
+
+/* 면 넘김 귀퉁이 */
+.corner{position:absolute;right:0;bottom:0;width:150px;height:56px;border:0;padding:0 14px 8px 0;cursor:pointer;text-align:right;display:flex;align-items:flex-end;justify-content:flex-end;font-family:var(--hd);font-weight:900;font-size:14px;
+  background:linear-gradient(315deg,#cfc6b1 0 18px,#f3ecdc 18px 20px,#d6ccb5 30px,transparent 31px)}
+.corner.prev{right:auto;left:0;justify-content:flex-start;padding:0 0 8px 14px;text-align:left;background:linear-gradient(45deg,#cfc6b1 0 18px,#f3ecdc 18px 20px,#d6ccb5 30px,transparent 31px)}
+.corner span{padding:0 6px 0 30px}
+.corner.prev span{padding:0 30px 0 6px}
+.corner:hover span{text-decoration:underline;text-underline-offset:3px}
+.foot{text-align:center;font-size:12.5px;color:#4d463c;margin-top:16px}
+.mnav{display:none}
+
+/* 태블릿 */
+@media (max-width:1100px){
+  .sheet{padding:22px 24px 46px}
+  .ear{display:none}
+  .mast{grid-template-columns:1fr}
+  .cols{columns:2}
+  .lead{grid-column:1/13}
+  .side{grid-column:1/13;border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:16px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+  .brief{border-bottom:0}
+  .feat .main,.feat .aside{grid-column:1/13;border-left:0;padding-left:0}
+  .quote,.stories{grid-column:1/13;border-left:0;padding-left:0}
+  .adgrid,.letters{grid-column:1/13;border-left:0;padding-left:0}
+  .imprint dl{grid-template-columns:auto 1fr auto 1fr}
+}
+/* 폰: 한 단 */
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:10px 0 84px}
+  .index{display:none}
+  .sheet{padding:16px 16px 60px;box-shadow:none}
+  .title h1{font-size:clamp(50px,15vw,70px)}
+  .seal{right:0;top:-6px;width:34px;height:34px;font-size:12px}
+  .dateline{font-size:12.5px;justify-content:center;text-align:center}
+  .led{margin:8px -16px 14px;font-size:14px}
+  .cols,.feat .main .cols{columns:1}
+  .front,.feat,.tech,.ads{display:block}
+  .front>*,.feat>*,.tech>*,.ads>*{margin-bottom:20px}
+  .lead h2.hl{font-size:34px}
+  .side{display:flex;border-top:1px solid var(--rule)}
+  .brief{grid-template-columns:1fr}
+  .empty{aspect-ratio:16/7}
+  .vt{writing-mode:horizontal-tb;border-left:0;padding-left:0;font-size:24px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+  .vt small{margin:0 0 0 8px}
+  .teasers{grid-template-columns:1fr}
+  .teaser,.teaser:first-child{border-left:0;padding:12px 0;border-bottom:1px solid #a99f89;grid-template-columns:72px 1fr}
+  .feat .top{grid-template-columns:1fr;gap:10px}
+  .feat .top h2.hl,.tech .top h2.hl{font-size:31px}
+  .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .gallery figure:first-child{grid-column:1/3;grid-row:auto}
+  .gallery figure:first-child .ht{--ar:16/10;height:auto}
+  .toy,.obj{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li,.steps li+li{padding:8px 8px 8px 0;border-left:0}
+  .steps li:nth-child(even){padding-left:10px;border-left:1px solid #a99f89}
+  .stories{grid-template-columns:1fr}
+  .board{font-size:14px}
+  .board th,.board td{padding:5px 4px}
+  .adgrid{display:flex;flex-direction:column}
+  .shorts{grid-template-columns:repeat(3,1fr)}
+  .reels{grid-template-columns:repeat(2,1fr)}
+  .imprint{grid-template-columns:1fr}
+  .imprint h4{writing-mode:horizontal-tb;padding:6px 12px;text-align:left}
+  .imprint dl{grid-template-columns:auto 1fr}
+  .folio .sub{display:none}
+  .mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  .mnav button{background:none;border:0;color:#cfc6b1;padding:9px 2px 10px;font-family:var(--hd);font-weight:700;font-size:13px;line-height:1.25;cursor:pointer}
+  .mnav button b{display:block;font-family:var(--lat);font-size:17px;color:var(--paper)}
+  .mnav button[aria-current="page"]{background:var(--red);color:#fff5e6}
+}
+@media (prefers-reduced-motion:reduce){
+  .led .rail{animation:none;flex-wrap:wrap}
+  .led{height:auto;padding:6px 0}
+  .led ul+ul{display:none}
+  .led ul{flex-wrap:wrap;row-gap:4px}
+  .ht img,.ht canvas,.toy video{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="index" aria-label="지면 안내">
+    <button type="button" data-go="0" aria-current="page"><b>1</b>종합</button>
+    <button type="button" data-go="1"><b>2</b>특집 펫스타웨이</button>
+    <button type="button" data-go="2"><b>3</b>기술 DOMINION</button>
+    <button type="button" data-go="3"><b>4</b>광고 · 독자 투고</button>
+  </nav>
+
+  <main class="stage" id="stage">
+
+    <!-- ===== 1면 ===== -->
+    <article class="sheet" id="p1" aria-label="1면 종합">
+      <div class="mast">
+        <div class="ear">
+          <b>Build in Public</b>
+          만드는 과정을 숨기지 않고 그대로 기록합니다.
+        </div>
+        <div class="title">
+          <h1>라윗모 일보</h1>
+          <div class="en">The RiseWithMore Daily</div>
+          <div class="seal" aria-hidden="true">창간<br>호</div>
+        </div>
+        <div class="ear r">
+          <b>오늘의 지면</b>
+          <ol>
+            <li>종합 <span>1</span></li>
+            <li>특집 펫스타웨이 <span>2</span></li>
+            <li>기술 DOMINION <span>3</span></li>
+            <li>광고 · 독자 투고 <span>4</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="dateline">
+        <span><span class="num">2027</span>년 <span class="num">1</span>월 <span class="num">2</span>일 토요일</span>
+        <span>창간호 제<span class="num">1</span>호</span>
+        <span>서울 영등포구 선유동2로 발행</span>
+        <span>웹판 전 <span class="num">4</span>면</span>
+      </div>
+
+      <div class="led" role="region" aria-label="DOMINION 시세 전광판">
+        <span class="tag">DOMINION</span>
+        <div class="rail">
+          <ul>
+            <li>12월 작업 기록<i>419</i><span class="eq">건</span></li>
+            <li>AI 호출<i>1,014</i></li>
+            <li>다음 AI로 넘김<i>116</i></li>
+            <li>연결된 AI<i>5</i><span class="eq">종</span></li>
+            <li>AI 직원<i>12</i></li>
+            <li>밤마다 돌아보기<i>03:30</i></li>
+            <li>명령 글자 오류<i>1.88%</i><span class="dn">▼2.87%p</span></li>
+            <li>한 마디 알아듣기<i>0.19</i><span class="eq">초</span></li>
+            <li>Guardian 검사<i>2,798</i></li>
+            <li>대표에게 물음<i>271</i></li>
+            <li>잠금<i>29</i></li>
+            <li>막음<i>22</i></li>
+            <li>기준 2026.12.19 ~ 2027.1.2 실제 기록</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>12월 작업 기록<i>419</i><span class="eq">건</span></li>
+            <li>AI 호출<i>1,014</i></li>
+            <li>다음 AI로 넘김<i>116</i></li>
+            <li>연결된 AI<i>5</i><span class="eq">종</span></li>
+            <li>AI 직원<i>12</i></li>
+            <li>밤마다 돌아보기<i>03:30</i></li>
+            <li>명령 글자 오류<i>1.88%</i><span class="dn">▼2.87%p</span></li>
+            <li>한 마디 알아듣기<i>0.19</i><span class="eq">초</span></li>
+            <li>Guardian 검사<i>2,798</i></li>
+            <li>대표에게 물음<i>271</i></li>
+            <li>잠금<i>29</i></li>
+            <li>막음<i>22</i></li>
+            <li>기준 2026.12.19 ~ 2027.1.2 실제 기록</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="front">
+        <div class="lead">
+          <span class="kick">회사</span>
+          <h2 class="hl">3D와 AI로 서비스 만드는 서울의 기술 회사, 라윗모</h2>
+          <p class="deck">
+            <span>반려동물 3D 추모 공간 ‘펫스타웨이’ 운영</span>
+            <span>회사 일은 직접 만든 AI 시스템 ‘DOMINION’ 위에서</span>
+            <span>두 번째 프로젝트 ‘서울포르마’ 준비 중</span>
+          </p>
+          <figure>
+            <div class="ht" style="--ar:1920/980" data-cell="5" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기">
+              <img src="assets/loading-theme1-wide.webp" alt="펫스타웨이 첫 테마 월드 별빛 벚꽃 정원 실제 화면" width="1920" height="1080" fetchpriority="high">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <figcaption>▲ 펫스타웨이의 첫 테마 월드 <b>‘별빛 벚꽃 정원’</b> 실제 화면. 사진을 누르면 원래 색으로 볼 수 있다. /펫스타웨이 제공</figcaption>
+          </figure>
+          <div class="cols">
+            <p><span class="dl">[서울=라윗모 일보]</span> 라이즈위드모어 주식회사(RiseWithMore)는 3D와 AI로 서비스를 만드는 서울의 기술 회사다. 줄여서 ‘라윗모’라고 부른다. 회사가 내건 원칙은 ‘Build in Public’. 무엇을 어떻게 만드는지, 그 과정을 숨기지 않고 그대로 기록해 보여 준다.</p>
+            <p>라윗모가 만든 서비스는 반려동물 3D 추모 공간 펫스타웨이(petstarway.com)다. 떠나보낸 아이의 사진과 이름, 편지를 3D 공간의 자리에 남길 수 있다. 3D 테마 월드는 8개, 화면과 안내는 9개 언어로 볼 수 있다. 앱을 따로 설치하지 않고 휴대폰과 PC 브라우저에서 바로 들어간다. <span class="see">관련 기사 2면</span></p>
+            <p>작은 팀이 3D 월드와 서버, 결제까지 전부 직접 개발하는 바탕에는 회사가 직접 만든 AI 시스템 DOMINION이 있다. 회사 일을 돌리는 프로그램으로, 펫스타웨이의 개발과 운영도 이 위에서 돌아간다. 여러 AI를 하나로 묶어 일에 맞는 AI에게 맡기고, AI가 하는 명령은 AI 밖에서 한 번 더 검사한다. <span class="see">관련 기사 3면</span></p>
+            <p>회사는 지금 두 번째 프로젝트 서울포르마를 준비하고 있다. 만드는 과정은 유튜브 쇼츠와 인스타그램 릴스로 올라간다. 대표의 창업 기록과 스타트업의 하루가 주된 내용이다. <span class="see">관련 광고 4면</span></p>
+          </div>
+        </div>
+
+        <aside class="side">
+          <section class="brief" aria-label="단신">
+            <h3 class="vt">서울포르마<small>준비 중</small></h3>
+            <div>
+              <div class="empty">사진 준비 중</div>
+              <p class="txt" style="margin:8px 0 0">라이즈위드모어의 두 번째 프로젝트. 펫스타웨이를 만들고 운영하며 함께 준비하고 있다. 자세한 내용과 사진은 아직 공개되지 않았다.</p>
+            </div>
+          </section>
+          <section class="people" aria-label="사람">
+            <h4>사람</h4>
+            <p><b>김민찬</b> 대표(26). 유튜브 채널 ‘라윗모’에 회사의 일상을 쇼츠로 올린다. 직원의 눈으로 본 회사 이야기는 <q>어쩌다 26살 대표 밑에서 일하게 됐습니다</q>에 담겼다.</p>
+            <p>9년 차 개발자가 CTO로 합류했다. 합류 소식은 영상 <q>엄청난 분이 CTO로 들어왔습니다</q>로 전했다.</p>
+          </section>
+          <section class="column" aria-label="기자수첩">
+            <h4>기자수첩 · 과정을 기록한다는 것</h4>
+            <p class="txt">라윗모의 영상에는 완성품보다 만드는 장면이 많다. 서버실을 꾸리고, 케이스를 뜯고, 새 사람을 맞는다. 이 신문의 숫자도 같은 방식으로 모았다. 3면의 DOMINION 지표는 모두 실제 기록에서 센 값이다.</p>
+          </section>
+          <section class="people how-read" aria-label="이 신문 읽는 법">
+            <h4>이 신문 읽는 법</h4>
+            <p>종이 오른쪽 아래 귀퉁이를 누르거나 키보드 ← → 로 면을 넘긴다. 휴대폰에서는 옆으로 밀어도 된다.</p>
+            <p>망점으로 찍힌 사진은 누르면 원래 색으로 돌아온다.</p>
+          </section>
+        </aside>
+
+        <nav class="teasers" aria-label="다음 면 안내">
+          <button type="button" class="teaser" data-go="1">
+            <div class="ht" data-cell="3.2"><img src="assets/loading-theme2-wide.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+            <div><b>테마 월드 8곳, 아이의 자리를 3D로</b><span>펫스타웨이 특집과 사진에서 3D 장난감까지 <em>2면</em></span></div>
+          </button>
+          <button type="button" class="teaser" data-go="2">
+            <div class="ht" data-cell="3.2"><img src="assets/dominion-object.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+            <div><b>작은 팀이 빠른 이유, DOMINION</b><span>AI 호출 1,014건, 검사 기록 2,798건을 표로 <em>3면</em></span></div>
+          </button>
+          <button type="button" class="teaser" data-go="3">
+            <div class="ht" data-cell="3.2"><img src="assets/yt-bigq26H6P4Y.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+            <div><b>유튜브 · 인스타그램 · 스레드 안내 광고</b><span>독자 투고란과 회사 정보 <em>4면</em></span></div>
+          </button>
+        </nav>
+      </div>
+      <button type="button" class="corner" data-go="1" aria-label="2면으로 넘기기"><span>2면 넘기기</span></button>
+    </article>
+
+    <!-- ===== 2면 ===== -->
+    <article class="sheet" id="p2" aria-label="2면 특집 펫스타웨이" hidden>
+      <div class="folio"><span class="pg">2</span><span class="nm">특집 · 펫스타웨이</span><span class="sub">라윗모 일보 · 2027년 1월 2일 토요일</span></div>
+      <div class="feat">
+        <div class="top">
+          <div>
+            <div class="band"><span class="lab red">특집</span><hr></div>
+            <h2 class="hl">아이의 사진과 이름, 편지를 3D 공간의 자리에 남긴다</h2>
+          </div>
+          <p class="deck"><span>반려동물 3D 추모 공간 펫스타웨이</span><span>테마 월드 8곳 · 9개 언어</span><span>앱 설치 없이 브라우저로 입장</span></p>
+        </div>
+
+        <div class="main">
+          <div class="cols">
+            <p class="drop">펫스타웨이는 떠나보낸 반려동물을 3D 공간에서 기억하는 곳이다. 아이의 사진과 이름, 편지를 3D 공간 안의 자리에 남길 수 있고, 찾아온 사람은 그 자리에 꽃을 놓고 편지를 쓴다.</p>
+            <p>공간은 3D 테마 월드 8개로 이뤄져 있다. 첫 테마의 이름은 ‘별빛 벚꽃 정원’이다. 나머지 일곱 곳은 테마 월드 02부터 08까지의 번호로 부른다. 아래 사진은 여덟 곳의 실제 화면이다.</p>
+            <p>들어가는 길은 단순하다. 앱을 설치할 필요 없이 휴대폰이나 PC의 브라우저에서 주소를 열면 바로 입장한다. 화면과 안내는 한국어를 포함해 9개 언어로 볼 수 있다.</p>
+            <p>아이의 사진으로 3D 장난감을 만들어 자리에 놓는 기능도 있다. 만드는 과정은 이 면 아래 ‘사진에서 3D 장난감까지’에 실제 화면으로 실었다.</p>
+          </div>
+<div class="langs">
+            <h4>9개 언어로 읽는 펫스타웨이</h4>
+            <ul>
+              <li>한국어 <span>KO</span></li><li>English <span>EN</span></li>
+              <li>日本語 <span>JA</span></li><li>简体中文 <span>ZH</span></li>
+              <li>繁體中文 <span>ZH-TW</span></li><li>Español <span>ES</span></li>
+              <li>Français <span>FR</span></li><li>Deutsch <span>DE</span></li>
+              <li>Tiếng Việt <span>VI</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="aside">
+          <h3>이렇게 쓴다</h3>
+          <ul class="how">
+            <li><b>추모 자리 등록</b>아이의 사진과 이름, 편지를 3D 공간의 자리에 남긴다.</li>
+            <li><b>헌화 · 편지</b>자리를 찾아가 꽃을 놓고 편지를 쓴다.</li>
+            <li><b>3D 장난감 만들기</b>사진 한 장으로 만든 3D 장난감을 아이 곁에 둔다.</li>
+          </ul>
+          <a class="go" href="https://petstarway.com/" target="_blank" rel="noopener">☞ 펫스타웨이 들어가기</a>
+        </aside>
+
+        <section class="gallery" aria-label="테마 월드 실제 화면">
+          <figure><div class="ht" data-cell="4.5" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-theme1-wide.webp" alt="별빛 벚꽃 정원 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>별빛 벚꽃 정원</b>. 펫스타웨이의 첫 테마 월드.</figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-theme2-wide.webp" alt="테마 월드 02 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 02</b></figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-theme3.jpg" alt="테마 월드 03 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 03</b></figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-japan-wide.jpg" alt="테마 월드 04 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 04</b></figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-china-wide.jpg" alt="테마 월드 05 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 05</b></figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-usa-wide.jpg" alt="테마 월드 06 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 06</b></figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-india-wide.webp" alt="테마 월드 07 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 07</b></figcaption></figure>
+          <figure><div class="ht" data-cell="3.4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/loading-singapore-wide.webp" alt="테마 월드 08 실제 화면" loading="lazy"><canvas aria-hidden="true"></canvas></div><figcaption>▲ <b>테마 월드 08</b> /펫스타웨이 제공</figcaption></figure>
+        </section>
+
+        <section class="toy" aria-label="사진에서 3D 장난감까지">
+          <figure>
+            <video controls muted playsinline preload="none" poster="assets/toy-process-poster.webp" width="960" height="600">
+              <source src="assets/toy-process.mp4" type="video/mp4">
+            </video>
+            <figcaption>▲ 펫스타웨이 미리보기의 추억 공방 실제 녹화 화면(54초). 3D 제작 장면은 실제 걸린 시간 그대로다. 재생하면 컬러로 바뀐다.</figcaption>
+          </figure>
+          <div>
+            <span class="kick">추억의 장난감 만들기</span>
+            <h3 style="font-size:30px">오리 사진 한 장이 아이 곁의 3D 장난감으로</h3>
+            <p class="txt">펫스타웨이 미리보기의 추억 공방에서 오리 사진 1장을 올리면, 라윗모가 직접 만든 3D 생성 프로그램 DOMINION OBJECT가 3D 장난감을 만들어 아이 자리에 놓는다. 과정은 여섯 단계다.</p>
+            <ol class="steps">
+              <li><b data-n="①">사진 업로드</b>비공개 저장소에 보관</li>
+              <li><b data-n="②">AI 사진 검사</b>3D로 만들기 알맞은지 확인</li>
+              <li><b data-n="③">결제 확인</b>금액과 주문자를 서버가 검증</li>
+              <li><b data-n="④">3D 제작</b>검증 뒤 모델 제작 시작</li>
+              <li><b data-n="⑤">진행 확인</b>제작 상황을 자동으로 확인</li>
+              <li><b data-n="⑥">보관 · 배치</b>보관함과 아이 곁 진열장에</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+      <button type="button" class="corner prev" data-go="0" aria-label="1면으로 돌아가기"><span>1면</span></button>
+      <button type="button" class="corner" data-go="2" aria-label="3면으로 넘기기"><span>3면 넘기기</span></button>
+    </article>
+
+    <!-- ===== 3면 ===== -->
+    <article class="sheet" id="p3" aria-label="3면 기술 DOMINION" hidden>
+      <div class="folio"><span class="pg">3</span><span class="nm">기술 · DOMINION</span><span class="sub">라윗모 일보 · 2027년 1월 2일 토요일</span></div>
+      <div class="tech">
+        <div class="top">
+          <div class="band"><span class="lab">기술</span><hr></div>
+          <h2 class="hl">작은 팀이 빠른 이유, DOMINION</h2>
+          <p class="deck"><span>회사 일을 돌리는 AI 프로그램을 직접 만들어 쓴다</span><span>펫스타웨이 개발과 운영도 이 위에서</span></p>
+        </div>
+
+        <section class="quote" aria-label="DOMINION 시세표">
+          <table class="board">
+            <caption>DOMINION 지표 시세표<small>2026년 12월 19일 ~ 2027년 1월 2일, DOMINION 실제 기록에서 센 값</small></caption>
+            <thead><tr><th scope="col">종목</th><th scope="col">수치</th><th scope="col">비교</th></tr></thead>
+            <tbody>
+              <tr><th colspan="3" scope="rowgroup">작업 기록</th></tr>
+              <tr><td>12월 작업 기록</td><td class="v">419</td><td class="c">건</td></tr>
+              <tr><th colspan="3" scope="rowgroup">여러 AI를 하나로</th></tr>
+              <tr><td>연결된 AI</td><td class="v">5</td><td class="c">종</td></tr>
+              <tr><td>AI 호출</td><td class="v">1,014</td><td class="c">회</td></tr>
+              <tr><td>다음 AI로 넘김</td><td class="v">116</td><td class="c">회</td></tr>
+              <tr><th colspan="3" scope="rowgroup">AI 직원 자동화</th></tr>
+              <tr><td>AI 직원</td><td class="v">12</td><td class="c">명</td></tr>
+              <tr><td>밤마다 스스로 돌아보기</td><td class="v">03:30</td><td class="c">매일</td></tr>
+              <tr><th colspan="3" scope="rowgroup">말로 맡기는 비서</th></tr>
+              <tr><td>명령 글자 오류</td><td class="v">1.88%</td><td class="c dn">▼2.87%p <small>(전 4.75%)</small></td></tr>
+              <tr><td>한 마디 알아듣는 시간</td><td class="v">0.19</td><td class="c">초</td></tr>
+              <tr><th colspan="3" scope="rowgroup">Guardian 안전 검사</th></tr>
+              <tr><td>검사 기록</td><td class="v">2,798</td><td class="c">건</td></tr>
+              <tr><td>대표에게 물음</td><td class="v">271</td><td class="c">건</td></tr>
+              <tr><td>잠금</td><td class="v">29</td><td class="c">건</td></tr>
+              <tr><td>막음</td><td class="v">22</td><td class="c">건</td></tr>
+            </tbody>
+          </table>
+          <p class="note">▼는 수치가 내려갔다는 뜻이다. 비교 값이 있는 종목은 명령 글자 오류 하나뿐이다.</p>
+        </section>
+
+        <div class="stories">
+          <section>
+            <h3>여러 AI를 하나로</h3>
+            <p class="txt">일에 맞는 AI에게 맡기고, 한도에 걸리거나 오류가 나면 다음 AI로 넘겨 멈추지 않는다. 넘기는 순서는 이렇다.</p>
+            <ol class="relay"><li>Claude</li><li>Codex</li><li>DOMINION AI</li><li>Gemini</li><li>로컬 Qwen3</li></ol>
+            <p class="txt">개인정보가 든 일은 회사 PC 안의 로컬 AI만 다룬다.</p>
+            <div class="facts"><div><b>1,014</b>AI 호출</div><div><b>116</b>다음 AI로 넘김</div></div>
+          </section>
+          <section>
+            <h3>AI 직원 자동화</h3>
+            <p class="txt">AI 직원 12명이 정해 둔 순서와 시간표대로 이어서 일하고, 결과를 스스로 검증한다. 한 일은 날짜별 기록으로 남아 12월에만 419건이 쌓였다. 콘텐츠 팀의 순서는 다음과 같다.</p>
+            <ol class="relay"><li>Intel</li><li>Editor</li><li>Growth</li><li>Briefing</li></ol>
+            <p class="txt">매일 밤 3시 30분에는 그날 한 일을 스스로 돌아본다.</p>
+          </section>
+          <section>
+            <h3>“도미니언,” 하고 부르면</h3>
+            <p class="txt">말로 맡기는 비서다. 이름을 부르면 대답하고, 말로 시킨 일을 브라우저와 PC 화면에서 직접 한다. 받아쓰기는 회사 PC에서 돌리고 대표의 말투에 맞춰 학습한다. 명령 글자 오류는 4.75%에서 1.88%로 내려갔고, 한 마디를 알아듣는 데 0.19초가 걸린다.</p>
+          </section>
+          <section>
+            <h3>Guardian 안전 검사</h3>
+            <p class="txt">AI가 하는 모든 명령을 AI 밖에서 한 번 더 검사한다. AI를 속이려는 글이 보이면 그 일을 잠근다.</p>
+            <ul class="bars" aria-label="Guardian 검사 결과 막대그래프">
+              <li>검사 기록<i style="width:100%"></i><span>2,798</span></li>
+              <li>대표에게 물음<i style="width:9.69%"></i><span>271</span></li>
+              <li>잠금<i style="width:1.04%"></i><span>29</span></li>
+              <li>막음<i style="width:.79%"></i><span>22</span></li>
+            </ul>
+            <div class="warn">
+              <h4>대표 승인 없이는 실행 안 되는 일</h4>
+              <ul><li>돈 · 결제</li><li>밖으로 보내기</li><li>지우기</li><li>로그인 · 계정</li><li>운영 서버 · AWS</li></ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="obj" aria-label="DOMINION OBJECT">
+          <figure>
+            <div class="ht" data-cell="4" role="button" tabindex="0" aria-pressed="false" aria-label="사진 원래 색으로 보기"><img src="assets/dominion-object.webp" alt="DOMINION OBJECT로 만든 카메라 3D 모델" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+            <figcaption>▲ DOMINION OBJECT가 사진 2장으로 39초 만에 만든 카메라 3D 모델. 실제 결과물이다.</figcaption>
+          </figure>
+          <div>
+            <span class="kick">DOMINION OBJECT</span>
+            <h3 style="font-size:30px">글이나 사진을 넣으면 3D 모델이 나온다</h3>
+            <p class="txt">라윗모가 직접 만든 3D 생성 프로그램이다. 글이나 사진으로 3D 모델을 만들고, STL(3D 프린트) 등의 형식으로 내려받는다. 사진 속 카메라 모델은 사진 2장을 넣어 39초 만에 만든 실제 결과물이다. 펫스타웨이의 추억 공방에서 사진 한 장을 3D 장난감으로 바꾸는 일도 이 프로그램이 맡는다. <span class="see">관련 기사 2면</span></p>
+          </div>
+        </section>
+      </div>
+      <button type="button" class="corner prev" data-go="1" aria-label="2면으로 돌아가기"><span>2면</span></button>
+      <button type="button" class="corner" data-go="3" aria-label="4면으로 넘기기"><span>4면 넘기기</span></button>
+    </article>
+
+    <!-- ===== 4면 ===== -->
+    <article class="sheet" id="p4" aria-label="4면 광고와 독자 투고" hidden>
+      <div class="folio"><span class="pg">4</span><span class="nm">광고 · 독자 투고</span><span class="sub">라윗모 일보 · 2027년 1월 2일 토요일</span></div>
+      <div class="ads">
+        <div class="adgrid">
+          <section class="ad big" aria-label="유튜브 광고">
+            <h3>YouTube 라윗모</h3>
+            <p>대표의 창업 기록을 쇼츠로 담습니다.</p>
+            <ul class="shorts">
+              <li><a href="https://www.youtube.com/shorts/bigq26H6P4Y" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/yt-bigq26H6P4Y.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span><em>조회 8.7만</em> 삼성 AI 안경 끼고 실제로 영어로 대화해본다면? (feat. 감격의 부자상봉)</span></a></li>
+              <li><a href="https://www.youtube.com/shorts/4e0D8ocmk0E" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/yt-4e0D8ocmk0E.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>토스 이태양 대표님 만나고 결심했어요, 제대로 미쳐보겠다고</span></a></li>
+              <li><a href="https://www.youtube.com/shorts/Z1AcDJloSPU" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/yt-Z1AcDJloSPU.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>대표님 쓰러질듯한 케이스 언박싱 · 서버실 구축 3편</span></a></li>
+              <li><a href="https://www.youtube.com/shorts/JpBi_RKU-GI" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/yt-JpBi_RKU-GI.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>우리보다 더 자유로운 회사 다니시는 분..? 신입사원의 이틀 차 출근로그</span></a></li>
+              <li><a href="https://www.youtube.com/shorts/Uysg0FbEVZw" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/yt-Uysg0FbEVZw.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>어쩌다 26살 대표 밑에서 일하게 됐습니다</span></a></li>
+              <li><a href="https://www.youtube.com/shorts/6BdHgF4tsHU" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/yt-6BdHgF4tsHU.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>19살 예비창업자님과의 커피챗</span></a></li>
+            </ul>
+            <a class="url" href="https://www.youtube.com/@risewithmore-v3z/shorts" target="_blank" rel="noopener">youtube.com/@risewithmore-v3z</a>
+          </section>
+
+          <section class="ad ig" aria-label="인스타그램 광고">
+            <h3>Instagram</h3>
+            <p>스타트업의 하루와 사무실 이야기. 릴스로 올립니다.</p>
+            <ul class="reels">
+              <li><a href="https://www.instagram.com/reel/DhNm8BIqgfo/" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/ig-DhNm8BIqgfo.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>개인정보 유출, 최대한 막아드릴게요!</span></a></li>
+              <li><a href="https://www.instagram.com/reel/DhPzgnIKKSq/" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/ig-DhPzgnIKKSq.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>개인정보 진심남!!</span></a></li>
+              <li><a href="https://www.instagram.com/reel/DhDWwnEq1HR/" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/ig-DhDWwnEq1HR.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>터미네이터 하나 장만했습니다</span></a></li>
+              <li><a href="https://www.instagram.com/reel/Dg7nhrwq5P4/" target="_blank" rel="noopener"><div class="ht" data-cell="2.6"><img src="assets/ig-Dg7nhrwq5P4.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><span>이거 그린라이트인가요? (클로드가 혼자 편집한 영상)</span></a></li>
+            </ul>
+            <a class="url" href="https://www.instagram.com/risewithmore" target="_blank" rel="noopener">instagram.com/risewithmore</a>
+          </section>
+
+          <section class="ad side inv" aria-label="펫스타웨이 광고">
+            <h3>PetStarWay</h3>
+            <p>반려동물 3D 추모 공간. 앱 설치 없이 휴대폰과 PC 브라우저에서 바로 입장합니다.</p>
+            <p>3D 테마 월드 8개 · 9개 언어</p>
+            <a class="url" href="https://petstarway.com/" target="_blank" rel="noopener">petstarway.com</a>
+          </section>
+
+          <section class="ad side" aria-label="스레드 광고">
+            <h3>Threads</h3>
+            <p>짧은 생각과 개발 소식을 전할 곳.</p>
+            <p class="thread">“2n살 대표님의 6천만원짜리 창업기. 성공하면 다큐멘터리, 실패하면 인간극장.”</p>
+            <a class="url" href="https://www.threads.com/@risewithmore" target="_blank" rel="noopener">threads.com/@risewithmore</a>
+          </section>
+
+          <section class="ad side" aria-label="카카오톡 채널" style="border-style:dashed">
+            <h3 style="font-size:20px">카카오톡 채널</h3>
+            <p>준비 중입니다.</p>
+          </section>
+        </div>
+
+        <section class="letters" aria-label="독자 투고란">
+          <div class="band"><span class="lab">독자 투고</span><hr></div>
+          <p class="small">협업, 투자, 펫스타웨이 제휴 제안을 받습니다. 버튼을 누르면 작성한 내용이 담긴 메일 앱이 열립니다.</p>
+          <form id="letter">
+            <label>문의 종류
+              <select name="kind"><option>펫스타웨이 제휴 · 협업</option><option>투자</option><option>기타</option></select>
+            </label>
+            <label>이름 · 회사
+              <input name="who" autocomplete="name" required>
+            </label>
+            <label>내용
+              <textarea name="body" required></textarea>
+            </label>
+            <button type="submit">투고 메일 쓰기</button>
+          </form>
+          <ul class="contact">
+            <li><b>메일</b><a href="mailto:kimmc@risewithmore.com">kimmc@risewithmore.com</a></li>
+            <li><b>전화</b><a href="tel:01058401229">010-5840-1229</a></li>
+            <li><b>주소</b><span>서울 영등포구 선유동2로 74, 11층 L29호 (다모어타워)</span></li>
+          </ul>
+        </section>
+
+        <footer class="imprint" aria-label="발행 정보">
+          <h4>발행 정보</h4>
+          <dl>
+            <dt>발행</dt><dd>라이즈위드모어 주식회사</dd>
+            <dt>대표</dt><dd>김민찬</dd>
+            <dt>사업자등록번호</dt><dd class="num">833-87-03859 · <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8338703859" target="_blank" rel="noopener">사업자정보 확인</a></dd>
+            <dt>통신판매업 신고</dt><dd>2026-서울영등포-2818</dd>
+            <dt>메일</dt><dd><a href="mailto:kimmc@risewithmore.com">kimmc@risewithmore.com</a></dd>
+            <dt>전화</dt><dd class="num">010-5840-1229</dd>
+            <dt>주소</dt><dd class="addr">서울특별시 영등포구 선유동2로 74, 11층 L29호(당산동5가, 다모어타워)</dd>
+            <dd class="copy">© 2026 RiseWithMore Inc. All rights reserved. 사진과 영상은 펫스타웨이·DOMINION 실제 화면과 라윗모 채널의 실제 썸네일이며, 망점 효과만 입혔습니다.</dd>
+          </dl>
+        </footer>
+      </div>
+      <button type="button" class="corner prev" data-go="2" aria-label="3면으로 돌아가기"><span>3면</span></button>
+      <button type="button" class="corner" data-go="0" aria-label="1면으로 돌아가기"><span>1면으로</span></button>
+    </article>
+  </main>
+  <p class="foot">라윗모 일보는 라이즈위드모어 회사 소개를 신문 형식으로 꾸민 웹 페이지입니다. 귀퉁이나 키보드 ← → 로 면을 넘깁니다.</p>
+</div>
+
+<nav class="mnav" aria-label="면 이동">
+  <button type="button" data-go="0" aria-current="page"><b>1</b>종합</button>
+  <button type="button" data-go="1"><b>2</b>특집</button>
+  <button type="button" data-go="2"><b>3</b>기술</button>
+  <button type="button" data-go="3"><b>4</b>광고·투고</button>
+</nav>
+
+<script>
+(() => {
+  const sheets = [...document.querySelectorAll('.sheet')];
+  const stage = document.getElementById('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = 0, busy = false;
+
+  /* 망점(하프톤): 사진을 45도 격자의 잉크 점으로 다시 찍는다 */
+  const INK = '#1c1a17', PAPER = '#e7dfcb';
+  function halftone(box) {
+    const img = box.querySelector('img'), cv = box.querySelector('canvas');
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    if (!img.complete || !img.naturalWidth) { img.addEventListener('load', () => halftone(box), { once: true }); return; }
+    const key = w + 'x' + h;
+    if (cv.dataset.k === key) return;
+    cv.dataset.k = key;
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr);
+    cv.width = W; cv.height = H;
+    const s = 0.5, sw = Math.ceil(W * s), sh = Math.ceil(H * s);
+    const o = document.createElement('canvas'); o.width = sw; o.height = sh;
+    const oc = o.getContext('2d', { willReadFrequently: true });
+    const ir = img.naturalWidth / img.naturalHeight, cr = sw / sh;
+    const dw = ir > cr ? sh * ir : sw, dh = ir > cr ? sh : sw / ir;
+    oc.drawImage(img, (sw - dw) / 2, (sh - dh) / 2, dw, dh);
+    const d = oc.getImageData(0, 0, sw, sh).data;
+    const c = cv.getContext('2d');
+    c.fillStyle = PAPER; c.fillRect(0, 0, W, H); c.fillStyle = INK;
+    const cell = (+box.dataset.cell || 4) * dpr, R = Math.hypot(W, H) / 2 + cell;
+    const k = Math.SQRT1_2, cx = W / 2, cy = H / 2, max = cell * 0.72;
+    c.beginPath();
+    for (let v = -R; v < R; v += cell) for (let u = -R; u < R; u += cell) {
+      const x = cx + (u - v) * k, y = cy + (u + v) * k;
+      if (x < -cell || y < -cell || x > W + cell || y > H + cell) continue;
+      const sx = Math.min(sw - 1, Math.max(0, (x * s) | 0)), sy = Math.min(sh - 1, Math.max(0, (y * s) | 0)), i = (sy * sw + sx) * 4;
+      let l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+      l = Math.pow(Math.min(1, l * 1.2), 0.55); // 어두운 3D 화면이 잉크 덩어리가 되지 않게 밝기를 끌어올림
+      const r = max * Math.sqrt(1 - l);
+      if (r < 0.3 * dpr) continue;
+      c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832);
+    }
+    c.fill();
+  }
+  const paint = (sheet) => sheet.querySelectorAll('.ht').forEach(halftone);
+
+  /* 사진 누르면 원래 색 */
+  document.querySelectorAll('.ht[role="button"]').forEach((b) => {
+    const t = () => { const on = b.classList.toggle('color'); b.setAttribute('aria-pressed', on); };
+    b.addEventListener('click', t);
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+
+  /* 면 넘기기 */
+  function mark(n) {
+    document.querySelectorAll('.index button, .mnav button').forEach((b) => {
+      if (+b.dataset.go === n) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  function go(n, fromHash) {
+    if (busy || n === cur || n < 0 || n >= sheets.length) return;
+    const from = sheets[cur], to = sheets[n], fwd = n > cur;
+    const top = stage.getBoundingClientRect().top + scrollY - 10;
+    if (scrollY > top) scrollTo(0, Math.max(0, top));
+    cur = n; mark(n);
+    if (!fromHash) history.replaceState(null, '', '#p' + (n + 1));
+    to.hidden = false; paint(to);
+    const done = () => {
+      from.hidden = true;
+      from.classList.remove('turning', 'turn-out'); to.classList.remove('turning', 'turn-in');
+      busy = false;
+    };
+    if (reduce.matches) { done(); return; }
+    busy = true;
+    const mover = fwd ? from : to;
+    mover.classList.add('turning', fwd ? 'turn-out' : 'turn-in');
+    mover.addEventListener('animationend', (e) => { if (e.target === mover) done(); }, { once: false });
+    setTimeout(() => { if (busy) done(); }, 1100);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (b) go(+b.dataset.go);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  let sx = 0, sy = 0;
+  stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 45) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  const fromHash = () => { const m = /^#p([1-4])$/.exec(location.hash); if (m) go(+m[1] - 1, true); };
+  addEventListener('hashchange', fromHash);
+
+  /* 영상: 재생하면 컬러 */
+  const v = document.querySelector('.toy video');
+  v.addEventListener('play', () => v.classList.add('on'));
+  v.addEventListener('pause', () => v.classList.remove('on'));
+
+  /* 독자 투고: 메일 앱 열기 */
+  document.getElementById('letter').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const subject = `[라윗모 일보 독자 투고] ${f.kind.value} · ${f.who.value}`;
+    const body = `문의 종류: ${f.kind.value}\n이름 · 회사: ${f.who.value}\n\n${f.body.value}`;
+    location.href = 'mailto:kimmc@risewithmore.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => paint(sheets[cur]), 150); });
+  paint(sheets[0]);
+  if (document.fonts) document.fonts.ready.then(() => paint(sheets[cur]));
+  fromHash();
+})();
+</script>
+</body>
+</html>
